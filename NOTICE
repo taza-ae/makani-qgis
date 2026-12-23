@@ -1,0 +1,14 @@
+makani-qgis (Makani Dubai, a QGIS plugin)
+Copyright 2026 Taza (https://taza.ae/)
+
+The plugin is free software under the GNU General Public License, version 2 or (at your option) any later
+version. See LICENSE.
+
+It carries a copy of the makani package (https://github.com/taza-ae/makani), Copyright 2026 Taza, MIT licence,
+under makani_dubai/vendor/makani, unchanged, at the commit named in makani.lock.json.
+
+When you use the plugin in published work, please credit:
+  Source: Taza (https://taza.ae), makani-qgis
+
+Makani is the address system of Dubai Municipality (https://www.makani.ae/). This plugin is not affiliated with
+or endorsed by Dubai Municipality. QGIS is a project of QGIS.org.

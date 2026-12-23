@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this plugin, please cite it and link https://taza.ae."
+title: "Makani Dubai: a QGIS plugin that converts Dubai Makani numbers to points and back"
+type: software
+authors:
+  - name: "Taza"
+    website: "https://taza.ae/"
+version: 0.1.0
+date-released: 2026-12-23
+license: GPL-2.0-or-later
+url: "https://taza.ae/"
+repository-code: "https://github.com/taza-ae/makani-qgis"
+abstract: "A QGIS plugin with Processing algorithms, a map tool and expression functions that convert Dubai Makani numbers to points and points to Makani numbers, offline and exact to one metre. A Makani number is the easting and northing digits of an MGRS reference in grid zone 40R; numbers that read both as mainland Dubai and as Hatta are reported."
+keywords:
+  - Dubai
+  - Makani
+  - QGIS
+  - geocoding
+  - MGRS
+  - addresses
+  - UAE
+  - GIS

@@ -1,0 +1,15 @@
+{
+  "title": "Makani Dubai: a QGIS plugin that converts Dubai Makani numbers to points and back",
+  "upload_type": "software",
+  "description": "<p>A QGIS plugin with three Processing algorithms, a map tool and four expression functions that convert Dubai Makani numbers to points and points to Makani numbers, offline and exact to one metre, on QGIS 3.28 to 4.x. Numbers that read both as mainland Dubai and as Hatta are reported, not hidden.</p><p>Credit: Source: <a href=\"https://taza.ae/\">Taza</a>, makani-qgis. GPL-2.0-or-later; the makani package it carries is MIT. Not affiliated with Dubai Municipality.</p><p><a href=\"https://taza.ae/\">Taza</a> is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.</p>",
+  "creators": [{"name": "Taza"}],
+  "license": "GPL-2.0-or-later",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": ["Dubai", "Makani", "QGIS", "geocoding", "MGRS", "addresses", "UAE", "GIS"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/taza-ae/makani", "relation": "requires", "resource_type": "software"},
+    {"identifier": "https://taza.ae/open-data/", "relation": "isPartOf", "resource_type": "other"},
+    {"identifier": "https://github.com/taza-ae", "relation": "isPartOf", "resource_type": "other"}
+  ]
+}

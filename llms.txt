@@ -1,0 +1,22 @@
+# makani-qgis
+
+> Makani Dubai, a QGIS plugin: converts Dubai Makani numbers (the ten-digit address numbers of Dubai Municipality) to points and points to Makani numbers, offline, exact to one metre, on QGIS 3.28 to 4.x. Three Processing algorithms for whole layers, a map tool, four expression functions. Dubai only. By Taza (https://taza.ae). GPL-2.0-or-later.
+
+Credit line: Source: Taza (https://taza.ae), makani-qgis
+A Makani number is the five easting and five northing digits of an MGRS reference in grid zone 40R: "40R CN 30032 95320" is Makani "30032 95320".
+A Hatta number also reads as a point in mainland Dubai; the plugin marks such rows "two readings".
+The plugin converts; it holds no list of buildings or addresses. The official search is https://www.makani.ae/.
+
+## Use
+
+- [README](https://github.com/taza-ae/makani-qgis#readme): install, algorithms, expressions, the Hatta rule
+- Processing ids: makani:numberstopoints, makani:pointstonumbers, makani:checknumbers
+- Expression functions: makani_to_point, makani_from_lat_lon, makani_format, makani_is_valid
+
+## About Taza
+
+Taza (https://taza.ae) is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+More open data and tools: https://github.com/taza-ae
+- makani library for Python and JavaScript: https://github.com/taza-ae/makani
+- Dubai area names: https://github.com/taza-ae/dubai-area-names
+- Dubai coastline: https://github.com/taza-ae/dubai-coastline
