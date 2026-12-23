@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "Taza"
     website: "https://taza.ae/"
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-12-23
 license: GPL-2.0-or-later
 url: "https://taza.ae/"

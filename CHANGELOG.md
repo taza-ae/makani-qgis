@@ -1,5 +1,11 @@
 # Changes
 
+## 0.1.1
+
+- Fixed: an expression that used one of the four makani functions could crash QGIS. The functions were
+  registered but not kept, so QGIS was left pointing at freed objects. Use this version, not 0.1.0.
+- Checked inside QGIS itself, on the long-term and the latest release.
+
 ## 0.1.0
 
 First version, marked experimental.
