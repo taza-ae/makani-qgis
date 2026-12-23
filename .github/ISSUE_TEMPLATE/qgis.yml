@@ -1,0 +1,24 @@
+name: The plugin fails in QGIS
+description: It does not load, an algorithm stops, a button does nothing
+labels: ["qgis"]
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: QGIS version, operating system, plugin version
+      placeholder: "QGIS 3.40.2, Windows 11, 0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: The error
+      description: The Python error window text, or the Log Messages panel.
+    validations:
+      required: true

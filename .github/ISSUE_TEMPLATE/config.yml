@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: The official Makani map
+    url: https://www.makani.ae/
+    about: To find a building or check that a plate exists, use Dubai Municipality's own search.
+  - name: The conversion itself (Python or JavaScript)
+    url: https://github.com/taza-ae/makani/issues/new/choose
+    about: A wrong coordinate for a number comes from the makani library. Report it there.

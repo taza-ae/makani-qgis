@@ -1,0 +1,45 @@
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  logic:
+    name: Without QGIS (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - name: The copied makani package is the pinned commit, unedited
+        run: python tools/sync_makani.py --check
+  qgis:
+    name: Inside QGIS (${{ matrix.image }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["qgis/qgis:ltr", "qgis/qgis:latest"]
+    container:
+      image: ${{ matrix.image }}
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest tests/test_in_qgis.py -v
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/build_zip.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: makani_dubai
+          path: dist/*.zip

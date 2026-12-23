@@ -1,0 +1,24 @@
+name: A number lands in the wrong place
+description: A Makani number and its point do not match the official map
+labels: ["conversion"]
+body:
+  - type: input
+    id: number
+    attributes:
+      label: Makani number
+      placeholder: "30032 95320"
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: Where the plugin puts it (latitude, longitude) and its makani_status
+    validations:
+      required: true
+  - type: textarea
+    id: official
+    attributes:
+      label: Where the official map puts it
+      description: Coordinates or a link from makani.ae.
+    validations:
+      required: true
