@@ -1,0 +1,13 @@
+{
+ "repository": "https://github.com/taza-ae/makani",
+ "licence": "MIT",
+ "commit": "3b4f63bb4b7e2b1819d5ebee464032991e81b8d4",
+ "files": {
+  "makani_dubai/vendor/makani/__init__.py": "fe0bb20d3d253f125fa13ef0d630e13ddc38472d891e93057c623dddfcf7e23a",
+  "makani_dubai/vendor/makani/_core.py": "27dd655b6d49fc093ca00f9f026c6858907b6bbabbf34014ab4c1e913d551d0f",
+  "makani_dubai/vendor/makani/address.py": "333a68a84390a30a6316b2baa6fed118920360863cb40632a9ce9627168754f3",
+  "makani_dubai/vendor/makani/LICENSE": "82c3bfbdcf60773c66f5caa5eb6b71608c5af5baed5d4a6071b3211e1fe81212",
+  "tests/vectors.json": "60e5585411871e5fa1e2f3ae5fb4edb866db4280c68fa17687dee3961e40ec26"
+ },
+ "version": "1.0.0"
+}
