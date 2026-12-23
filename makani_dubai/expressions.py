@@ -7,6 +7,11 @@ from . import compat, logic
 GROUP = "Makani"
 NAMES = ("makani_to_point", "makani_from_lat_lon", "makani_format", "makani_is_valid")
 
+# QGIS keeps a plain pointer to each registered function and leaves the object to Python. Without a
+# reference here the objects are freed when register() returns, and the next expression that calls
+# one of them crashes QGIS.
+_registered = []
+
 
 def register():
     """Define the functions. Called when the plugin starts; safe to call again after a reload."""
@@ -71,8 +76,11 @@ def register():
         status, clean = logic.check_number(None if compat.is_null(number) else number)
         return clean is not None
 
+    _registered[:] = [makani_to_point, makani_from_lat_lon, makani_format, makani_is_valid]
+
 
 def unregister():
     for name in NAMES:
         if QgsExpression.isFunctionName(name):
             QgsExpression.unregisterFunction(name)
+    del _registered[:]
