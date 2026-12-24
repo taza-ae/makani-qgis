@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 import re
+import sys
 import tempfile
 import unittest
 import zipfile
@@ -98,7 +99,7 @@ class CopiedPackage(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(f.read()).hexdigest(), want, path)
 
     def test_no_imports_outside_the_standard_library(self):
-        allowed = {"math", "re", "os", "json", "unicodedata", "qgis", "processing"}
+        allowed = {"math", "re", "os", "json", "contextlib", "unicodedata", "qgis", "processing"}
         for folder, dirs, names in os.walk(PLUGIN):
             for name in names:
                 if not name.endswith(".py"):
@@ -131,6 +132,22 @@ class Zip(unittest.TestCase):
         for name in self.names:
             self.assertNotRegex(name, r"(^|/)\.|__pycache__|__MACOSX|\.pyc$|\.so$|\.dll$|\.dylib$|\.exe$|/ui_.*\.py$")
             self.assertRegex(name, r"\.(py|txt|md|svg)$|/LICENSE$", name)
+
+    def test_no_invisible_direction_marks_in_the_code(self):
+        """The registry blocks a package whose Python holds them, even inside a pattern."""
+        with zipfile.ZipFile(self.path) as z:
+            for name in self.names:
+                if name.endswith(".py"):
+                    self.assertNotRegex(z.read(name).decode("utf-8"),
+                                        "[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]", name)
+
+    def test_a_number_pasted_with_direction_marks_is_read(self):
+        sys.path.insert(0, ROOT)
+        try:
+            from makani_dubai.vendor.makani import parse_makani
+        finally:
+            sys.path.remove(ROOT)
+        self.assertEqual(parse_makani("\u200f30032\u200e 95320\u200f"), parse_makani("3003295320"))
 
     def test_size_and_same_bytes_every_time(self):
         self.assertLess(os.path.getsize(self.path), 200 * 1024)

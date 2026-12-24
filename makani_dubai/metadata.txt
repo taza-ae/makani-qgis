@@ -3,7 +3,7 @@ name=Makani Dubai
 qgisMinimumVersion=3.28
 qgisMaximumVersion=4.99
 description=Convert Dubai Makani numbers to points and points to Makani numbers, offline. Covers the Emirate of Dubai (UAE) only.
-version=0.1.1
+version=0.1.2
 author=Taza
 email=info@taza.ae
 
@@ -25,7 +25,9 @@ experimental=True
 deprecated=False
 server=False
 
-changelog=0.1.1
+changelog=0.1.2
+    - Code clean-up for QGIS 4 and the security scan; results are unchanged.
+    0.1.1
     - Fixed: an expression using a makani function could crash QGIS.
     0.1.0
     - First version: three Processing algorithms, the Makani window, the map tool, four expression functions.

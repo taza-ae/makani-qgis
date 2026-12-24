@@ -1,5 +1,12 @@
 # Changes
 
+## 0.1.2
+
+- The invisible writing-direction marks inside the number pattern are now written as visible escapes.
+  Numbers pasted from Arabic text are read exactly as before.
+- Every QGIS enum is reached through its class, the spelling QGIS 4 needs.
+- Also checked inside QGIS 3.28, the oldest supported version.
+
 ## 0.1.1
 
 - Fixed: an expression that used one of the four makani functions could crash QGIS. The functions were

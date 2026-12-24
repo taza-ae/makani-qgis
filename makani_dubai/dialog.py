@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """The small window: type a Makani number (or latitude, longitude), see it, go to it."""
+import contextlib
+
 from qgis.core import (
     QgsCoordinateTransform,
     QgsFeature,
@@ -111,11 +113,9 @@ class MakaniDialog(QDialog):
         if canvas.scale() > 5000:
             canvas.zoomScale(2500)
         canvas.refresh()
-        try:
+        with contextlib.suppress(Exception):  # flashing is a nicety; the zoom has already happened
             canvas.flashGeometries([QgsGeometry.fromPointXY(QgsPointXY(p["lon"], p["lat"])) for p in self.points],
                                    compat.wgs84())
-        except Exception:  # flashing is a nicety; the zoom has already happened
-            pass
 
     def _layer(self):
         project = QgsProject.instance()

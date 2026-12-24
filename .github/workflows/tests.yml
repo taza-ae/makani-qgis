@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: ["qgis/qgis:ltr", "qgis/qgis:latest"]
+        image: ["qgis/qgis:release-3_28", "qgis/qgis:ltr", "qgis/qgis:latest"]
     container:
       image: ${{ matrix.image }}
     env:

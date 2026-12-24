@@ -135,7 +135,7 @@ def _region(lat, lon):
 # Parsing and formatting
 # ---------------------------------------------------------------------------
 _DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
-_SEPARATORS = re.compile(r"[\s ‏‎\-_.,/]+")
+_SEPARATORS = re.compile(r"[\s \u200f\u200e\-_.,/]+")
 
 
 def parse_makani(text):

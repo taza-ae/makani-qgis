@@ -4,7 +4,9 @@
 QGIS plugins cannot declare Python dependencies that install themselves, so the
 plugin carries its own copy of the three small files of the `makani` package
 (MIT, https://github.com/taza-ae/makani). This script is the only way that copy
-is made: it is never edited by hand.
+is made: it is never edited by hand. One change is applied while copying: the
+invisible writing-direction marks in the source are written as \\u escapes, the
+same characters in a form a reader and a security scanner can see.
 
     python tools/sync_makani.py            rebuild the copy from the pinned commit
     python tools/sync_makani.py --update   pin the current upstream HEAD first
@@ -54,12 +56,27 @@ def checkout(commit, source):
     return tmp
 
 
+DIRECTION_MARKS = [0x061C, 0x200E, 0x200F, *range(0x202A, 0x202F), *range(0x2066, 0x206A)]
+
+
+def copy(source, target):
+    """Copy a file; in Python sources spell direction marks as \\u escapes."""
+    if not source.endswith(".py"):
+        shutil.copyfile(source, target)
+        return
+    with open(source, encoding="utf-8", newline="") as f:
+        text = f.read()
+    text = text.translate({c: "\\u%04x" % c for c in DIRECTION_MARKS})
+    with open(target, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
 def build(tree, out):
     files = {}
     for src, dst in COPY.items():
         target = os.path.join(out, dst)
         os.makedirs(os.path.dirname(target), exist_ok=True)
-        shutil.copyfile(os.path.join(tree, src), target)
+        copy(os.path.join(tree, src), target)
         files[dst] = sha(target)
     return files
 

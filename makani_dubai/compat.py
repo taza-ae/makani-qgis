@@ -4,7 +4,8 @@
 QGIS 4 runs on Qt 6, where enum members are reached through their enum class,
 and several QGIS enums moved into the `Qgis` namespace during the 3.x series.
 Each constant below tries the current spelling first and the older one second,
-so the rest of the plugin is written once.
+so the rest of the plugin is written once. Every spelling names its enum class,
+which both Qt 5 and Qt 6 accept.
 """
 from qgis.core import (
     Qgis,
@@ -28,21 +29,21 @@ def _first(*getters):
 
 
 # Processing source and sink kinds
-SOURCE_TABLE = _first(lambda: Qgis.ProcessingSourceType.Vector, lambda: QgsProcessing.TypeVector)
+SOURCE_TABLE = _first(lambda: Qgis.ProcessingSourceType.Vector, lambda: QgsProcessing.SourceType.TypeVector)
 SOURCE_WITH_GEOMETRY = _first(lambda: Qgis.ProcessingSourceType.VectorAnyGeometry,
-                              lambda: QgsProcessing.TypeVectorAnyGeometry)
-SINK_POINT = _first(lambda: Qgis.ProcessingSourceType.VectorPoint, lambda: QgsProcessing.TypeVectorPoint)
+                              lambda: QgsProcessing.SourceType.TypeVectorAnyGeometry)
+SINK_POINT = _first(lambda: Qgis.ProcessingSourceType.VectorPoint, lambda: QgsProcessing.SourceType.TypeVectorPoint)
 
 # geometry
-WKB_POINT = _first(lambda: Qgis.WkbType.Point, lambda: QgsWkbTypes.Point)
-WKB_NONE = _first(lambda: Qgis.WkbType.NoGeometry, lambda: QgsWkbTypes.NoGeometry)
-GEOMETRY_POINT = _first(lambda: Qgis.GeometryType.Point, lambda: QgsWkbTypes.PointGeometry)
+WKB_POINT = _first(lambda: Qgis.WkbType.Point, lambda: QgsWkbTypes.Type.Point)
+WKB_NONE = _first(lambda: Qgis.WkbType.NoGeometry, lambda: QgsWkbTypes.Type.NoGeometry)
+GEOMETRY_POINT = _first(lambda: Qgis.GeometryType.Point, lambda: QgsWkbTypes.GeometryType.PointGeometry)
 
-FAST_INSERT = _first(lambda: QgsFeatureSink.Flag.FastInsert, lambda: QgsFeatureSink.FastInsert)
+FAST_INSERT = QgsFeatureSink.Flag.FastInsert
 
-INFO = _first(lambda: Qgis.MessageLevel.Info, lambda: Qgis.Info)
-WARNING = _first(lambda: Qgis.MessageLevel.Warning, lambda: Qgis.Warning)
-SUCCESS = _first(lambda: Qgis.MessageLevel.Success, lambda: Qgis.Success)
+INFO = Qgis.MessageLevel.Info
+WARNING = Qgis.MessageLevel.Warning
+SUCCESS = Qgis.MessageLevel.Success
 
 
 def _field_types():
