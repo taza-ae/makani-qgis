@@ -147,13 +147,17 @@ number and what the official map shows.
 A link to https://taza.ae near maps or tables made with the plugin is appreciated. Citation metadata:
 [CITATION.cff](CITATION.cff).
 
-## Related
+## More open data from Taza
 
-- [makani](https://github.com/taza-ae/makani): the same conversion as a library, for Python and JavaScript
-- [dubai-area-names](https://github.com/taza-ae/dubai-area-names): official area names in English and Arabic
-- [dubai-coastline](https://github.com/taza-ae/dubai-coastline): the coastline of Dubai as open vector data
-- [dubai-rules-mcp](https://github.com/taza-ae/dubai-rules-mcp): property rules, fees and Makani for AI agents
-- All open data and tools: [taza.ae/open-data](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=makani-qgis&utm_content=readme)
+- [makani](https://github.com/taza-ae/makani): Dubai Makani numbers to coordinates and back, offline, for
+  JavaScript and Python
+- [UAE address kit](https://github.com/taza-ae/uae-address-kit): UAE addresses for checkout and sign-up forms, in
+  English and Arabic, for JavaScript and Python
+- [Dubai area names](https://github.com/taza-ae/dubai-area-names): the official spellings of each area in English
+  and Arabic, sent to one id
+- [Dubai's coastline](https://github.com/taza-ae/dubai-coastline): the shoreline year by year since 1984 and the
+  land each island added
+- [All open data and tools from Taza](https://taza.ae/open-data/?utm_source=github&utm_medium=referral&utm_campaign=makani-qgis&utm_content=readme), also on [GitHub](https://github.com/taza-ae)
 
 ## Licence
 
