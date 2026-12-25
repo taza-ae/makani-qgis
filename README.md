@@ -16,8 +16,7 @@ exact to one metre, and needs no service behind it.
 
 <p align="center"><img src="img/demo.webp" alt="A table of Makani numbers becomes points on a grid of Dubai: 283 on the mainland, 20 in Hatta, each exact to one metre." width="88%"></p>
 
-[Taza](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=makani-qgis&utm_content=readme) is a Dubai company that makes a free map of Dubai homes and publishes open data and
-tools about the city. This plugin puts our open [makani](https://github.com/taza-ae/makani) library inside QGIS.
+[Taza](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=makani-qgis&utm_content=readme): the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best. This plugin puts our open [makani](https://github.com/taza-ae/makani) library inside QGIS.
 
 *Coverage: the Emirate of Dubai, including Hatta. Other emirates use other systems. Not affiliated with Dubai
 Municipality; Makani is its system and name.*
@@ -146,6 +145,12 @@ number and what the official map shows.
 
 A link to https://taza.ae near maps or tables made with the plugin is appreciated. Citation metadata:
 [CITATION.cff](CITATION.cff).
+
+## About Taza
+
+Taza built the best map of Dubai property in the world: open, free, with an AI chat, on every sale and lease registered in Dubai. **[Open the map](https://taza.ae/?utm_source=github&utm_medium=referral&utm_campaign=makani-qgis&utm_content=about)**
+
+Nobody knows Dubai property better. We find the right home, buy it with you, handle payment, mortgage and visas, then furnish, let and manage it. Thousands of clients since 2019. **[What we do for you](https://taza.ae/about/?utm_source=github&utm_medium=referral&utm_campaign=makani-qgis&utm_content=about)**
 
 ## More open data from Taza
 
