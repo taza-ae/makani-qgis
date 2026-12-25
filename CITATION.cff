@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this plugin, please cite it and link https://taza.ae."
+message: "Source: Taza (https://taza.ae), makani-qgis. If you use this plugin, please cite it and link https://taza.ae."
 title: "Makani Dubai: a QGIS plugin that converts Dubai Makani numbers to points and back"
 type: software
 authors:
