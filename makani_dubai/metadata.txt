@@ -11,7 +11,7 @@ about=Makani is the address system of Dubai Municipality: a ten-digit number on 
     Processing algorithms for whole layers: Makani numbers to points (a table with a number column becomes a point layer), Points to Makani numbers (any layer gets a makani field), Check Makani numbers (finds typing errors, lost leading zeros and numbers outside Dubai). They work in the toolbox, in batch mode and in models.
     Also: a window to type one number and zoom to it, a map tool that reads the number under a click, and four expression functions (makani_to_point, makani_from_lat_lon, makani_format, makani_is_valid).
     A Makani number is the easting and northing digits of an MGRS reference in grid zone 40R, so the conversion is arithmetic, exact to one metre. Numbers that read both as mainland Dubai and as Hatta are reported. Coverage: the Emirate of Dubai, including Hatta. Other emirates use other systems.
-    No external dependencies. The conversion is the open makani package (MIT), carried inside the plugin. Made by Taza (https://taza.ae), a free map of Dubai homes. Not affiliated with Dubai Municipality; Makani is its system and name.
+    No external dependencies. The conversion is the open makani package (MIT), carried inside the plugin. Made by Taza (https://taza.ae), the best map of Dubai property: open, free, with AI chat. Not affiliated with Dubai Municipality; Makani is its system and name.
 
 tracker=https://github.com/taza-ae/makani-qgis/issues
 repository=https://github.com/taza-ae/makani-qgis

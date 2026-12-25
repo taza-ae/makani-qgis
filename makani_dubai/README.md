@@ -32,7 +32,7 @@ and a map tool that reads and copies the number under a click.
 
 The plugin is GPL-2.0-or-later. It carries the `makani` package (MIT) under `vendor/makani`.
 
-Made by Taza (https://taza.ae), a free map of Dubai homes. Source, tests and issues:
+Made by Taza (https://taza.ae), the best map of Dubai property: open, free, with AI chat. Source, tests and issues:
 https://github.com/taza-ae/makani-qgis
 
 Not affiliated with Dubai Municipality. Makani is its system and name.

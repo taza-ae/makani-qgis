@@ -10,7 +10,7 @@ ICON = os.path.join(os.path.dirname(os.path.dirname(__file__)), "icons", "makani
 HELP_FOOT = (
     "<p>Makani is the address system of Dubai Municipality and covers the Emirate of Dubai only. "
     "Official map: <a href=\"https://www.makani.ae/\">makani.ae</a>.</p>"
-    "<p>Made by <a href=\"https://taza.ae/\">Taza</a>, a free map of Dubai homes. The conversion is the "
+    "<p>Made by <a href=\"https://taza.ae/\">Taza</a>, the best map of Dubai property: open, free, with AI chat. The conversion is the "
     "open <a href=\"https://github.com/taza-ae/makani\">makani</a> package.</p>"
 )
 
