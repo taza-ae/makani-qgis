@@ -3,11 +3,15 @@ on:
   schedule:
     - cron: "41 4 * * 1"
   workflow_dispatch:
+concurrency:
+  group: follow-makani
+  cancel-in-progress: false
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
 jobs:
   refresh:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,20 +19,41 @@ jobs:
         with:
           python-version: "3.12"
       - run: python tools/sync_makani.py --update
-      - id: diff
+      - name: Check the files shipped with the plugin and the test vectors
+        id: diff
         run: |
-          if git diff --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; else echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+          # Ignore upstream commits that only change documentation or other packages.
+          git add -- makani.lock.json makani_dubai/vendor/makani tests/vectors.json
+          if ! git diff --cached --quiet -- makani_dubai/vendor/makani tests/vectors.json; then
+            echo "changed=yes" >> "$GITHUB_OUTPUT"
+          fi
       - if: steps.diff.outputs.changed == 'yes'
         run: python -m unittest discover -s tests
-      - if: steps.diff.outputs.changed == 'yes'
+      - name: Request a review of the tested update
+        if: steps.diff.outputs.changed == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          branch="makani-$(date -u +%Y%m%d)"
-          git config user.name "Taza"
-          git config user.email "info@taza.ae"
-          git checkout -b "$branch"
-          git add -A
-          git commit -m "Follow the makani package to its current commit"
-          git push origin "$branch"
-          gh pr create --title "Follow the makani package to its current commit" --body "The weekly check found a newer commit of the makani package. Tests pass on the new copy."
+          pin=$(jq -er '.commit | select(test("^[0-9a-f]{40}$"))' makani.lock.json)
+          branch="makani-$pin"
+          title="Review makani update ${pin:0:12}"
+          # The repository does not permit pull requests from GitHub Actions.
+          # Check even closed issues so a declined update stays declined.
+          titles=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&per_page=100" --jq '.[].title')
+          if grep -Fxq "$title" <<< "$titles"; then
+            echo "Review already requested for $pin"
+            exit 0
+          fi
+          # A previous run may have pushed the branch before issue creation failed.
+          existing=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [[ -n "$existing" ]]; then
+            git fetch --depth=1 origin "refs/heads/$branch"
+            git diff --cached --exit-code FETCH_HEAD -- makani.lock.json makani_dubai/vendor/makani tests/vectors.json
+          else
+            git config user.name "Taza"
+            git config user.email "info@taza.ae"
+            git commit -m "Follow makani to $pin"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          gh issue create --title "$title" --body "The weekly check tested makani at https://github.com/taza-ae/makani/commit/$pin. Review the changes at $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$GITHUB_REF_NAME...$branch before merging."
